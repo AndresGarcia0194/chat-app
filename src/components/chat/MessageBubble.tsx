@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { ServiceStatusCard } from "@/components/ServiceStatusCard";
 import { cn } from "@/lib/utils";
 import { Message } from "@/types/chat";
 
@@ -32,13 +33,18 @@ export function MessageBubble({ message }: MessageBubbleProps) {
 
       <div
         className={cn(
-          "flex max-w-[82%] flex-col gap-1 rounded-2xl px-4 py-2.5 text-sm md:max-w-[70%]",
+          "flex max-w-[85%] flex-col gap-1.5 rounded-2xl px-4 py-2.5 text-sm md:max-w-[72%]",
           isUser
             ? "bg-primary text-primary-foreground rounded-tr-xs"
             : "bg-muted text-foreground rounded-tl-xs"
         )}
       >
-        <p className="leading-relaxed whitespace-pre-wrap">{message.content}</p>
+        {message.content && (
+          <p className="leading-relaxed whitespace-pre-wrap">{message.content}</p>
+        )}
+
+        {message.toolResult && <ServiceStatusCard data={message.toolResult} />}
+
         <time
           className={cn(
             "self-end text-[11px]",
