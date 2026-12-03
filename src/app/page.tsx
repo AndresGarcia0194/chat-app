@@ -4,7 +4,6 @@ import { useCallback, useState } from "react";
 import { ChatInputForm } from "@/components/chat/ChatInputForm";
 import { ChatSidebar } from "@/components/chat/ChatSidebar";
 import { MessageBubble } from "@/components/chat/MessageBubble";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Conversation, Message } from "@/types/chat";
 
 const INITIAL_CONVERSATIONS: Conversation[] = [
@@ -94,15 +93,15 @@ export default function HomePage() {
         onCreateConversation={handleCreateConversation}
       />
 
-      <main className="flex flex-1 flex-col overflow-hidden">
-        <header className="hidden border-b px-6 py-3.5 md:flex md:items-center md:justify-between">
+      <main className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <header className="hidden shrink-0 border-b px-6 py-3.5 md:flex md:items-center md:justify-between">
           <h1 className="text-sm font-semibold">{activeTitle}</h1>
           <span className="text-xs text-muted-foreground">
             Next.js 16 • Gemini API • shadcn/ui
           </span>
         </header>
 
-        <ScrollArea className="flex-1 px-4 md:px-6">
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 md:px-6">
           <section
             aria-label="Mensajes del chat"
             aria-live="polite"
@@ -112,12 +111,14 @@ export default function HomePage() {
               <MessageBubble key={message.id} message={message} />
             ))}
           </section>
-        </ScrollArea>
+        </div>
 
-        <ChatInputForm
-          messages={activeMessages}
-          onNewExchange={handleNewExchange}
-        />
+        <div className="shrink-0">
+          <ChatInputForm
+            messages={activeMessages}
+            onNewExchange={handleNewExchange}
+          />
+        </div>
       </main>
     </div>
   );
