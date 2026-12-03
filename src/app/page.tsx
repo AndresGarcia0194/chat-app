@@ -17,7 +17,8 @@ const INITIAL_MESSAGES: Record<string, Message[]> = {
     {
       id: "msg-1",
       role: "assistant",
-      content: "¡Hola! Escribe tu mensaje para probar el formulario con Server Action.",
+      content:
+        "¡Hola! Soy tu asistente de soporte técnico. Escribe tu consulta y te respondo.",
       timestamp: "09:00",
     },
   ],
@@ -25,7 +26,7 @@ const INITIAL_MESSAGES: Record<string, Message[]> = {
     {
       id: "msg-2",
       role: "assistant",
-      content: "Conversación cargada. ¿Qué necesitas revisar?",
+      content: "Conversación cargada. ¿Qué duda o problema revisamos hoy?",
       timestamp: "08:45",
     },
   ],
@@ -97,7 +98,7 @@ export default function HomePage() {
         <header className="hidden border-b px-6 py-3.5 md:flex md:items-center md:justify-between">
           <h1 className="text-sm font-semibold">{activeTitle}</h1>
           <span className="text-xs text-muted-foreground">
-            Next.js 16 • TypeScript • shadcn/ui
+            Next.js 16 • Gemini API • shadcn/ui
           </span>
         </header>
 
@@ -113,7 +114,10 @@ export default function HomePage() {
           </section>
         </ScrollArea>
 
-        <ChatInputForm onNewExchange={handleNewExchange} />
+        <ChatInputForm
+          messages={activeMessages}
+          onNewExchange={handleNewExchange}
+        />
       </main>
     </div>
   );
